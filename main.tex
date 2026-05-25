@@ -1,0 +1,50 @@
+\documentclass[11pt,oneside]{memoir}
+
+\input{preamble}
+
+\begin{document}
+
+\frontmatter
+
+\title{%
+  \textbf{Test Title}\\[4pt]
+  \large Test Subtitle\\[8pt]
+  \normalsize Test Edition
+}
+\author{Peng Zhang, M.Eng., CISSP, PMP}
+\date{}
+
+\maketitle
+
+\newpage
+
+\include{chapters/introduction}
+
+\tableofcontents*
+
+\newpage
+
+\include{chapters/preface}
+
+\newpage
+\mainmatter
+
+\part{Part I: Foundations}
+\include{chapters/part1/ch01}
+\include{chapters/part1/ch02}
+
+\part{Part II: Advanced Topics}
+\include{chapters/part2/ch03}
+
+\backmatter
+
+\bibliographystyle{plain}
+\bibliography{bib/refs}
+
+\phantomsection
+\addcontentsline{toc}{chapter}{Glossary}
+\chapter*{Glossary}
+\glsaddall
+\printglossary[title={}]
+
+\end{document}

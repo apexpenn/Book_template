@@ -1,0 +1,130 @@
+% Encoding and fonts
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% FONT CONFIGURATION FOR PDFLATEX + KDP
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%% Encoding
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+
+%% Better typography
+\usepackage{microtype}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MAIN TEXT FONT
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%% Libertine text font
+\usepackage{libertine}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MATH FONT
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%% Matching math font
+\usepackage[libertine]{newtxmath}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MONOSPACE FONT (CODE)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%% Excellent code font for print
+\usepackage[scaled=0.92]{inconsolata}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% OPTIONAL SANS FONT
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%% Modern sans serif
+\usepackage[scaled=0.95]{sourcesanspro}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% TYPOGRAPHY TUNING
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%% Slightly more comfortable line spacing
+\linespread{1.05}
+
+%% Paragraph spacing
+\setlength{\parskip}{0.3em}
+
+%% No paragraph indent
+\setlength{\parindent}{0pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% CHAPTER / SECTION STYLE
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%% memoir built-in chapter style
+\chapterstyle{veelo}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% CAPTION STYLE
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\captionnamefont{\small\sffamily\bfseries}
+\captiontitlefont{\small}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% HYPERREF
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage[
+  hidelinks,
+  pdfborder={0 0 0}
+]{hyperref}
+
+% Math
+\usepackage{amsmath}
+
+% Graphics
+\usepackage{graphicx}
+
+% Colors (monochrome output for black-and-white printing)
+\usepackage[monochrome]{xcolor}
+\definecolor{chapterblue}{gray}{0.2}
+\definecolor{noteblue}{gray}{0.92}
+\definecolor{rulergray}{gray}{0.47}
+
+% Note boxes
+\usepackage{tcolorbox}
+\tcbset{noteboxstyle/.style={
+  colback=black!5,
+  colframe=black,
+  fonttitle=\bfseries,
+  sharp corners,
+  boxrule=0.5pt,
+  left=2mm,
+  right=2mm,
+  top=1mm,
+  bottom=1mm,
+}}
+\newtcolorbox{notebox}[1][]{noteboxstyle,title={#1}}
+
+% Tables
+\usepackage{booktabs}
+\usepackage{longtable}
+
+% Code blocks
+\usepackage{listings}
+
+
+% TikZ for diagrams in the preface
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+
+% Glossary support
+\usepackage[acronym]{glossaries}
+\makeglossaries
+\input{glossary/glossary}
+
+% Page geometry
+\usepackage[
+  paperwidth=7in,
+  paperheight=10in,
+  top=0.8in,
+  bottom=0.8in,
+  inner=0.9in,
+  outer=0.7in
+]{geometry}
