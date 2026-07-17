@@ -1,130 +1,135 @@
-% Encoding and fonts
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% FONT CONFIGURATION FOR PDFLATEX + KDP
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\usepackage{iftex}
+%\ifPDFTeX
+%  \PackageError{Book}{Please compile with XeLaTeX (PDF) or make4ht (ePub)}{}
+%\fi
 
-%% Encoding
+% ============================================================
+%  ePub
+% ============================================================
+\newif\ifepub
+\ifdefined\HCode
+  \epubtrue
+\else
+  \epubfalse
+\fi
+
+% ============================================================
+%  TeX Gyre
+% ============================================================
 \usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
 
-%% Better typography
-\usepackage{microtype}
+\usepackage[english]{babel}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% MAIN TEXT FONT
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% ============================================================
+\ifepub\else
+\setstocksize{10in}{7in}
+\settrimmedsize{10in}{7in}{*}
+\settrims{0pt}{0pt}
 
-%% Libertine text font
-\usepackage{libertine}
+\setlrmarginsandblock{1.00in}{0.80in}{*}
+\setulmarginsandblock{0.80in}{1.00in}{*}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% MATH FONT
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-%% Matching math font
-\usepackage[libertine]{newtxmath}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% MONOSPACE FONT (CODE)
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-%% Excellent code font for print
-\usepackage[scaled=0.92]{inconsolata}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% OPTIONAL SANS FONT
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-%% Modern sans serif
-\usepackage[scaled=0.95]{sourcesanspro}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% TYPOGRAPHY TUNING
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-%% Slightly more comfortable line spacing
-\linespread{1.05}
-
-%% Paragraph spacing
-\setlength{\parskip}{0.3em}
-
-%% No paragraph indent
-\setlength{\parindent}{0pt}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% CHAPTER / SECTION STYLE
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-%% memoir built-in chapter style
-\chapterstyle{veelo}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% CAPTION STYLE
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-\captionnamefont{\small\sffamily\bfseries}
-\captiontitlefont{\small}
+\checkandfixthelayout
+\fi
 
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% HYPERREF
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% ============================================================
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0pt}
 
-\usepackage[
-  hidelinks,
-  pdfborder={0 0 0}
-]{hyperref}
 
-% Math
+% ============================================================
 \usepackage{amsmath}
+\usepackage{amssymb}
+\ifepub\else
+  \usepackage{siunitx}
+\fi
 
-% Graphics
+
+% ============================================================
 \usepackage{graphicx}
 
-% Colors (monochrome output for black-and-white printing)
-\usepackage[monochrome]{xcolor}
-\definecolor{chapterblue}{gray}{0.2}
-\definecolor{noteblue}{gray}{0.92}
-\definecolor{rulergray}{gray}{0.47}
-
-% Note boxes
-\usepackage{tcolorbox}
-\tcbset{noteboxstyle/.style={
-  colback=black!5,
-  colframe=black,
-  fonttitle=\bfseries,
-  sharp corners,
-  boxrule=0.5pt,
-  left=2mm,
-  right=2mm,
-  top=1mm,
-  bottom=1mm,
-}}
-\newtcolorbox{notebox}[1][]{noteboxstyle,title={#1}}
-
-% Tables
+% ============================================================
+\usepackage{array}
 \usepackage{booktabs}
+\ifepub
+  \AtBeginDocument{%
+    \let\toprule\hline
+    \let\midrule\hline
+    \let\bottomrule\hline
+  }
+\fi
+\usepackage{tabularx}
 \usepackage{longtable}
+\usepackage{multirow}
+\usepackage{float}
+\usepackage{tabularray}
+\usepackage{placeins}
 
-% Code blocks
-\usepackage{listings}
+% ============================================================
+\usepackage{enumitem}
 
+% ============================================================
+\usepackage{xurl}
 
-% TikZ for diagrams in the preface
-\usepackage{tikz}
-\usetikzlibrary{positioning,arrows.meta}
+% ============================================================
+\ifepub
+  \providecommand{\href}[2]{#2}
+  \providecommand{\url}[1]{\texttt{#1}}
+  \providecommand{\nolinkurl}[1]{\texttt{#1}}
+\else
+  \usepackage[%
+    unicode,%
+    hidelinks,%
+    bookmarksopen=true,%
+    bookmarksnumbered=true,%
+    pdfauthor={Peng Zhang},%
+    pdftitle={Connected Vehicle Cybersecurity}%
+  ]{hyperref}
+  \usepackage{bookmark}
+\fi
 
-% Glossary support
-\usepackage[acronym]{glossaries}
-\makeglossaries
-\input{glossary/glossary}
+% ============================================================
+\ifepub
+  \providecommand{\makeglossaries}{}
+  \providecommand{\printglossary}[1][]{}
+  \providecommand{\glossaryentry}[2]{}
+  \providecommand{\gls}[1]{#1}
+  \providecommand{\Gls}[1]{#1}
+  \providecommand{\glspl}[1]{#1s}
+  \providecommand{\Glspl}[1]{#1s}
+  \providecommand{\acrshort}[1]{#1}
+  \providecommand{\acrlong}[1]{#1}
+  \providecommand{\acrfull}[1]{#1}
+\else
+  \usepackage[acronym,toc]{glossaries}
+  \input{glossary}
+  \makeglossaries
+\fi
 
-% Page geometry
-\usepackage[
-  paperwidth=7in,
-  paperheight=10in,
-  top=0.8in,
-  bottom=0.8in,
-  inner=0.9in,
-  outer=0.7in
-]{geometry}
+\usepackage{csquotes}
+
+% ============================================================
+%  memoir 
+% ============================================================
+\ifepub\else
+%  \chapterstyle{hangnum}
+  \nouppercaseheads
+  \makepagestyle{book}
+  \makeevenhead{book}{\small\thepage}{}{\small\itshape\leftmark}
+  \makeoddhead{book}{\small\itshape\rightmark}{}{\small\thepage}
+  \makeevenfoot{book}{}{}{}
+  \makeoddfoot{book}{}{}{}
+  \aliaspagestyle{chapter}{plain}
+  \pagestyle{book}
+\fi
+
+% ============================================================
+\counterwithin{figure}{chapter}
+\counterwithin{table}{chapter}
+
+% ============================================================
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000

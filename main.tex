@@ -1,4 +1,9 @@
-\documentclass[11pt,oneside]{memoir}
+\documentclass[
+11pt,
+twoside,
+openright,
+final
+]{memoir}
 
 \input{preamble}
 
@@ -7,44 +12,52 @@
 \frontmatter
 
 \title{%
-  \textbf{Test Title}\\[4pt]
-  \large Test Subtitle\\[8pt]
-  \normalsize Test Edition
+  \textbf{KDP Simplest Template for VS Code}\\[4pt]
+  \large command line for epub\\[8pt]
+  \normalsize X Edition
 }
-\author{Peng Zhang, M.Eng., CISSP, PMP}
-\date{}
-
+\author{Alice Bobson}
+\date{2000.01.01}
 \maketitle
 
-\newpage
-
+\cleardoublepage
 \include{chapters/introduction}
 
+\cleardoublepage
 \tableofcontents*
 
-\newpage
-
+\cleardoublepage
 \include{chapters/preface}
 
-\newpage
 \mainmatter
+%\include{chapters/ch01}
+%\include{chapters/ch02}
+%\include{chapters/ch03}
+%\include{chapters/ch04}
+%\include{chapters/ch05}
 
-\part{Part I: Foundations}
-\include{chapters/part1/ch01}
-\include{chapters/part1/ch02}
-
-\part{Part II: Advanced Topics}
-\include{chapters/part2/ch03}
-
+\appendix
+\cleardoublepage
+%\include{chapters/annex_a}
+%\cleardoublepage
+%\include{chapters/annex_b}
+%\cleardoublepage
+%\include{chapters/annex_c}
+%\cleardoublepage
+%\include{chapters/annex_d}
+%\cleardoublepage
+%\include{chapters/annex_e}
+%\cleardoublepage
+%\include{chapters/annex_f}
+%\cleardoublepage
 \backmatter
-
+\printglossary[title=Glossary]
+\cleardoublepage
 \bibliographystyle{plain}
 \bibliography{bib/refs}
-
-\phantomsection
-\addcontentsline{toc}{chapter}{Glossary}
-\chapter*{Glossary}
-\glsaddall
-\printglossary[title={}]
+\cleardoublepage
+\include{chapters/toreader}
+\cleardoublepage
+\include{chapters/about_author}
 
 \end{document}
